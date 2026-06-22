@@ -1,0 +1,42 @@
+<section class="login-container">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Usuário</mat-label>
+
+    <input
+      matInput
+      [value]="vm.email()"
+      (input)="vm.email.set($any($event.target).value)"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha</mat-label>
+
+    <input
+      matInput
+      type="password"
+      [value]="vm.password()"
+      (input)="vm.password.set($any($event.target).value)"
+    />
+  </mat-form-field>
+
+  <button
+    matButton="filled"
+    (click)="onSubmit()"
+    [disabled]="vm.status() === status.loading"
+  >
+    @if (vm.status() === status.loading) {
+      Entrando...
+    } @else {
+      Entrar
+    }
+  </button>
+
+  @if (vm.status() === status.error) {
+    <p>
+      Não foi possível realizar o login.
+    </p>
+  }
+
+</section>
